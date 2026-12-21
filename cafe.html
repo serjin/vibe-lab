@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>달빛 다방</title>
+  <style>
+    :root {
+      --bg: #faf6f0;
+      --ink: #3b2f2a;
+      --muted: #7a6a60;
+      --accent: #b5835a;
+      --accent-dark: #8f6440;
+      --card: #ffffff;
+      --night: #2c2a3a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.7;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    /* 헤더 */
+    header {
+      position: sticky; top: 0; z-index: 10;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 18px 6vw;
+      background: rgba(250, 246, 240, 0.92);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid #ebe1d5;
+    }
+    .logo { font-size: 1.4rem; font-weight: 700; letter-spacing: 0.05em; }
+    .logo span { color: var(--accent); }
+    nav { display: flex; gap: 28px; }
+    nav a { font-size: 0.98rem; color: var(--muted); transition: color .2s; }
+    nav a:hover { color: var(--accent-dark); }
+
+    /* 히어로 */
+    .hero {
+      min-height: 78vh;
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+      text-align: center; padding: 60px 6vw;
+      background:
+        radial-gradient(circle at 78% 22%, rgba(255, 236, 190, .55) 0 70px, transparent 72px),
+        linear-gradient(180deg, var(--night) 0%, #4a3f4f 55%, #8a6c5a 100%);
+      color: #fdf8f1;
+    }
+    .hero p.small { letter-spacing: .3em; font-size: .85rem; opacity: .75; margin-bottom: 18px; }
+    .hero h1 { font-size: clamp(2rem, 5vw, 3.4rem); font-weight: 700; line-height: 1.35; margin-bottom: 36px; }
+    .btn {
+      display: inline-block; padding: 14px 34px; border-radius: 999px;
+      background: var(--accent); color: #fff; font-weight: 600;
+      transition: background .2s, transform .2s;
+    }
+    .btn:hover { background: var(--accent-dark); transform: translateY(-2px); }
+
+    /* 오늘의 추천 */
+    .pick { text-align: center; padding: 56px 6vw 0; }
+    .pick button.btn { border: none; cursor: pointer; font: inherit; font-weight: 600; }
+    .pick-result {
+      min-height: 1.7em; margin-top: 20px;
+      font-size: 1.25rem; font-weight: 600; color: var(--accent-dark);
+    }
+    .pick-result.pop { animation: pop .35s ease; }
+    @keyframes pop {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    /* 공통 섹션 */
+    section.content { padding: 90px 6vw; max-width: 1100px; margin: 0 auto; }
+    .section-title { text-align: center; margin-bottom: 48px; }
+    .section-title small { color: var(--accent); letter-spacing: .25em; font-size: .8rem; }
+    .section-title h2 { font-size: 2rem; margin-top: 6px; }
+
+    /* 메뉴 */
+    .menu-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px;
+    }
+    .card {
+      background: var(--card); border-radius: 18px; padding: 30px 24px;
+      box-shadow: 0 6px 20px rgba(59, 47, 42, .06);
+      display: flex; flex-direction: column; gap: 10px;
+      transition: transform .2s, box-shadow .2s, background-color .2s;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(59, 47, 42, .1); }
+    .menu-grid .card:hover { background-color: #f6ece0; } /* 메뉴 카드만 살짝 따뜻한 색으로 진해짐 */
+    .card .emoji { font-size: 2rem; }
+    .card h3 { font-size: 1.2rem; }
+    .card p { color: var(--muted); font-size: .95rem; flex: 1; }
+    .card .price { font-weight: 700; color: var(--accent-dark); }
+
+    /* 소개 */
+    .about { background: #f2e9dd; }
+    .about-text { max-width: 640px; margin: 0 auto; text-align: center; font-size: 1.08rem; }
+    .about-text p + p { margin-top: 14px; }
+
+    /* 오시는 길 */
+    .info {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px;
+    }
+    .info .card h3 { color: var(--accent-dark); }
+    .info dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; }
+    .info dt { color: var(--muted); }
+
+    /* 푸터 */
+    footer {
+      background: var(--night); color: #d9d2c9; text-align: center;
+      padding: 36px 6vw; font-size: .92rem;
+    }
+    footer p + p { margin-top: 6px; opacity: .7; }
+
+    @media (max-width: 560px) {
+      header { flex-direction: column; gap: 10px; }
+      nav { gap: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="#" class="logo">🌙 달빛 <span>다방</span></a>
+    <nav>
+      <a href="#menu">메뉴</a>
+      <a href="#about">소개</a>
+      <a href="#location">오시는 길</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <p class="small">MOONLIGHT CAFÉ</p>
+    <h1>오늘도 천천히,<br>따뜻한 한 잔</h1>
+    <a href="#menu" class="btn">메뉴 보기</a>
+  </section>
+
+  <section class="pick">
+    <button type="button" class="btn" id="pick-btn">오늘의 추천</button>
+    <p class="pick-result" id="pick-result" aria-live="polite"></p>
+  </section>
+
+  <section class="content" id="menu">
+    <div class="section-title">
+      <small>MENU</small>
+      <h2>메뉴</h2>
+    </div>
+    <div class="menu-grid">
+      <div class="card">
+        <div class="emoji">☕</div>
+        <h3>달빛 라떼</h3>
+        <p>직접 만든 흑당 시럽이 들어간 부드러운 시그니처 라떼</p>
+        <span class="price">5,500원</span>
+      </div>
+      <div class="card">
+        <div class="emoji">🫖</div>
+        <h3>핸드드립 커피</h3>
+        <p>그날그날 고른 원두를 한 잔씩 정성껏 내려드려요</p>
+        <span class="price">6,000원</span>
+      </div>
+      <div class="card">
+        <div class="emoji">🍵</div>
+        <h3>쌍화차</h3>
+        <p>대추와 잣을 듬뿍 올린, 몸이 먼저 따뜻해지는 옛날 차</p>
+        <span class="price">6,500원</span>
+      </div>
+      <div class="card">
+        <div class="emoji">🍰</div>
+        <h3>밤 파운드케이크</h3>
+        <p>국산 밤을 넣어 매일 아침 굽는 촉촉한 케이크</p>
+        <span class="price">4,500원</span>
+      </div>
+      <div class="card">
+        <div class="emoji">✨</div>
+        <h3>별빛 라떼</h3>
+        <p>은은한 바닐라 향에 시나몬을 별처럼 뿌린 밤의 라떼</p>
+        <span class="price">5,500원</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="about">
+    <section class="content" id="about">
+      <div class="section-title">
+        <small>ABOUT</small>
+        <h2>소개</h2>
+      </div>
+      <div class="about-text">
+        <p>달빛 다방은 골목 끝 오래된 주택을 고쳐 만든 작은 찻집입니다.</p>
+        <p>바쁜 하루 속에서도 잠시 쉬어 갈 수 있는 자리가 되고 싶었어요.</p>
+        <p>달이 뜨는 저녁까지, 따뜻한 불을 켜 두고 기다리겠습니다.</p>
+      </div>
+    </section>
+  </div>
+
+  <section class="content" id="location">
+    <div class="section-title">
+      <small>LOCATION</small>
+      <h2>오시는 길</h2>
+    </div>
+    <div class="info">
+      <div class="card">
+        <h3>📍 주소</h3>
+        <p>서울특별시 마포구 달빛로 12길 7, 1층<br>(망원역 2번 출구에서 도보 5분)</p>
+      </div>
+      <div class="card">
+        <h3>🕰️ 영업시간</h3>
+        <dl>
+          <dt>화 – 금</dt><dd>11:00 – 21:00</dd>
+          <dt>토 – 일</dt><dd>12:00 – 22:00</dd>
+          <dt>월요일</dt><dd>정기 휴무</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>☎ 02-123-4567</p>
+    <p>© 2026 달빛 다방</p>
+  </footer>
+
+  <script>
+    // 메뉴 카드의 이름을 그대로 읽어 오므로, 메뉴를 고치면 추천 목록도 따라 바뀝니다.
+    const menuNames = [...document.querySelectorAll('#menu .card h3')].map(h => h.textContent.trim());
+    const pickResult = document.getElementById('pick-result');
+    let lastPick = null;
+
+    document.getElementById('pick-btn').addEventListener('click', () => {
+      let name;
+      do {
+        name = menuNames[Math.floor(Math.random() * menuNames.length)];
+      } while (menuNames.length > 1 && name === lastPick); // 같은 메뉴가 연달아 나오지 않게
+      lastPick = name;
+
+      pickResult.textContent = `오늘은 ${name} 어떠세요?`;
+      pickResult.classList.remove('pop');
+      void pickResult.offsetWidth; // 애니메이션 다시 재생
+      pickResult.classList.add('pop');
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>홍길동 | About Me</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy-900: #0a1630;
+      --navy-800: #0f2044;
+      --navy-700: #16305f;
+      --navy-500: #2a4f8f;
+      --navy-100: #e6ecf7;
+      --gold: #d4b26a;
+      --white: #ffffff;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      background: var(--navy-100);
+      color: var(--navy-900);
+      line-height: 1.7;
+    }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-700) 100%);
+      color: var(--white);
+      text-align: center;
+      padding: 120px 24px 140px;
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.05);
+    }
+    .hero::before { width: 420px; height: 420px; top: -160px; left: -120px; }
+    .hero::after  { width: 300px; height: 300px; bottom: -120px; right: -80px; }
+
+    .avatar {
+      width: 140px;
+      height: 140px;
+      margin: 0 auto 32px;
+      border-radius: 50%;
+      background: var(--navy-500);
+      border: 4px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 56px;
+      font-weight: 700;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      position: relative;
+      z-index: 1;
+    }
+
+    .label {
+      display: inline-block;
+      font-size: 14px;
+      letter-spacing: 6px;
+      color: var(--gold);
+      margin-bottom: 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .name {
+      font-size: clamp(56px, 12vw, 120px);
+      font-weight: 900;
+      letter-spacing: 12px;
+      line-height: 1.1;
+      position: relative;
+      z-index: 1;
+      animation: fadeUp 0.9s ease-out both;
+    }
+
+    .tagline {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: 300;
+      opacity: 0.85;
+      position: relative;
+      z-index: 1;
+      animation: fadeUp 0.9s 0.2s ease-out both;
+    }
+
+    /* ---------- Sections ---------- */
+    main {
+      max-width: 880px;
+      margin: -70px auto 0;
+      padding: 0 24px 80px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 48px;
+      box-shadow: 0 20px 50px rgba(10, 22, 48, 0.12);
+      margin-bottom: 40px;
+    }
+
+    .section-title {
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--navy-800);
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .section-title::before {
+      content: "";
+      width: 6px;
+      height: 28px;
+      border-radius: 3px;
+      background: var(--gold);
+    }
+
+    .intro p {
+      font-size: 17px;
+      color: #33415c;
+      margin-bottom: 16px;
+    }
+    .intro p:last-child { margin-bottom: 0; }
+    .intro strong { color: var(--navy-700); }
+
+    /* ---------- Hobbies ---------- */
+    .hobbies {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+    }
+
+    .hobby {
+      background: linear-gradient(160deg, var(--navy-800), var(--navy-700));
+      color: var(--white);
+      border-radius: 18px;
+      padding: 36px 28px;
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .hobby:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 18px 36px rgba(10, 22, 48, 0.3);
+    }
+
+    .hobby .icon {
+      font-size: 48px;
+      margin-bottom: 16px;
+    }
+    .hobby h3 {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .hobby p {
+      font-size: 15px;
+      font-weight: 300;
+      opacity: 0.85;
+    }
+
+    footer {
+      text-align: center;
+      padding: 32px;
+      background: var(--navy-900);
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 14px;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 600px) {
+      .card { padding: 32px 24px; }
+      .hero { padding: 90px 20px 120px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="avatar">洪</div>
+    <span class="label">ABOUT ME</span>
+    <h1 class="name">홍길동</h1>
+    <p class="tagline">새로운 경험을 사랑하고, 매일 조금씩 성장하는 사람</p>
+  </header>
+
+  <main>
+    <section class="card intro">
+      <h2 class="section-title">자기소개</h2>
+      <p>안녕하세요! 저는 <strong>홍길동</strong>입니다. 😊</p>
+      <p>
+        새로운 것을 배우고 경험하는 것을 좋아하며, 사람들과 소통하면서 얻는 에너지를 소중하게 생각합니다.
+        작은 일에도 정성을 다하고, 맡은 일은 끝까지 책임지는 것이 저의 가장 큰 장점입니다.
+      </p>
+      <p>
+        일상 속에서 영감을 찾는 것을 즐기며, 영화와 공연, 그리고 여행을 통해 세상을 더 넓게 바라보려고 노력하고 있습니다.
+        앞으로도 꾸준히 도전하며 더 나은 내일을 만들어 가고 싶습니다.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2 class="section-title">좋아하는 취미</h2>
+      <div class="hobbies">
+        <div class="hobby">
+          <div class="icon">🎬</div>
+          <h3>영화보기</h3>
+          <p>장르를 가리지 않고 다양한 영화를 보며 새로운 이야기와 감동을 만납니다.</p>
+        </div>
+        <div class="hobby">
+          <div class="icon">🎭</div>
+          <h3>공연보기</h3>
+          <p>뮤지컬, 연극, 콘서트 등 현장에서만 느낄 수 있는 생생한 감동을 즐깁니다.</p>
+        </div>
+        <div class="hobby">
+          <div class="icon">✈️</div>
+          <h3>여행하기</h3>
+          <p>낯선 곳에서 새로운 사람과 문화를 만나며 시야를 넓혀갑니다.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 홍길동. All rights reserved.
+  </footer>
+
+</body>
+</html>

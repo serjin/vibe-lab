@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>[내 이름]의 바이브코딩 연습 페이지</title>
+  <style>
+    :root {
+      --bg: #f7f5f1;
+      --ink: #2b2a28;
+      --muted: #75706a;
+      --accent: #5b6cff;
+      --card: #ffffff;
+      --line: #e6e1d9;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      padding: 72px 6vw 56px;
+    }
+    main { max-width: 1000px; margin: 0 auto; }
+
+    header { margin-bottom: 44px; }
+    header small { color: var(--accent); font-weight: 700; letter-spacing: .2em; font-size: .8rem; }
+    h1 { font-size: clamp(1.7rem, 4vw, 2.5rem); margin-top: 6px; line-height: 1.3; }
+    header p { color: var(--muted); margin-top: 10px; }
+
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px;
+      list-style: none;
+    }
+    .card {
+      display: flex; flex-direction: column; gap: 8px; height: 100%;
+      padding: 24px 22px; border-radius: 16px;
+      background: var(--card); border: 1px solid var(--line);
+      color: inherit; text-decoration: none;
+      transition: transform .2s, box-shadow .2s, border-color .2s;
+    }
+    .card:hover, .card:focus-visible {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+      box-shadow: 0 12px 28px rgba(43, 42, 40, .08);
+      outline: none;
+    }
+    .card .emoji { font-size: 1.8rem; }
+    .card h2 { font-size: 1.15rem; }
+    .card p { color: var(--muted); font-size: .94rem; flex: 1; }
+    .card .file { font-family: Consolas, monospace; font-size: .8rem; color: var(--accent); }
+
+    footer { margin-top: 56px; text-align: center; color: var(--muted); font-size: .85rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <small>VIBE CODING LAB</small>
+      <h1>[내 이름]의 바이브코딩 연습 페이지</h1>
+      <p>카드를 누르면 해당 페이지가 열려요.</p>
+    </header>
+
+    <ul class="grid">
+      <li>
+        <a class="card" href="about.html">
+          <span class="emoji">🙋</span>
+          <h2>자기소개</h2>
+          <p>자기소개와 좋아하는 취미(영화·공연·여행)를 담은 소개 페이지</p>
+          <span class="file">about.html</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="cafe.html">
+          <span class="emoji">🌙</span>
+          <h2>달빛 다방</h2>
+          <p>메뉴, 소개, 오시는 길과 '오늘의 추천' 버튼이 있는 카페 홈페이지</p>
+          <span class="file">cafe.html</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="cafe-cute.html">
+          <span class="emoji">🍬</span>
+          <h2>달빛 다방 · 귀여운 버전</h2>
+          <p>파스텔 색과 둥근 모서리로 꾸민 귀여운 카페 페이지</p>
+          <span class="file">cafe-cute.html</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="cafe-paper.html">
+          <span class="emoji">📰</span>
+          <h2>달빛 다방 · 신문 버전</h2>
+          <p>흰 바탕에 검은 글자, 신문 지면처럼 꾸민 카페 페이지</p>
+          <span class="file">cafe-paper.html</span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="cafe-night.html">
+          <span class="emoji">✨</span>
+          <h2>달빛 다방 · 밤 버전</h2>
+          <p>짙은 남색 바탕에 금색 포인트로 고급스럽게 꾸민 카페 페이지</p>
+          <span class="file">cafe-night.html</span>
+        </a>
+      </li>
+    </ul>
+
+    <footer>© 2026 [내 이름]</footer>
+  </main>
+</body>
+</html>
