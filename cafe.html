@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>달빛 다방</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <style>
     :root {
       --bg: #faf6f0;
@@ -44,9 +45,11 @@
       min-height: 78vh;
       display: flex; flex-direction: column; justify-content: center; align-items: center;
       text-align: center; padding: 60px 6vw;
+      /* 밝은 사진 위에서도 흰 글자가 잘 보이도록 어두운 막을 한 겹 덮음 */
       background:
-        radial-gradient(circle at 78% 22%, rgba(255, 236, 190, .55) 0 70px, transparent 72px),
-        linear-gradient(180deg, var(--night) 0%, #4a3f4f 55%, #8a6c5a 100%);
+        linear-gradient(180deg, rgba(44, 42, 58, .72) 0%, rgba(44, 42, 58, .55) 50%, rgba(59, 47, 42, .7) 100%),
+        url("img/coffee.jpg") center 40% / cover no-repeat;
+      background-color: var(--night); /* 사진을 못 불러올 때 */
       color: #fdf8f1;
     }
     .hero p.small { letter-spacing: .3em; font-size: .85rem; opacity: .75; margin-bottom: 18px; }
